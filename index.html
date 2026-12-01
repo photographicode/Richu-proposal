@@ -172,13 +172,6 @@
 </head>
 <body class="relative flex flex-col items-center justify-center bg-[#1a0005]">
 
-    <div style="position: absolute; width: 0; height: 0; overflow: hidden; z-index: -1;">
-        <iframe id="youtube-audio" width="10" height="10" 
-                src="https://www.youtube.com/embed/XuiEyRqWEdo?enablejsapi=1&autoplay=1&loop=1&playlist=XuiEyRqWEdo" 
-                frameborder="0" allow="autoplay">
-        </iframe>
-    </div>
-
     <div class="hearts-container" id="hearts-container"></div>
 
     <div class="relative z-10 w-full max-w-5xl px-4 py-12 md:py-16 mx-auto text-center flex flex-col items-center justify-center min-h-screen overflow-hidden">
@@ -420,7 +413,6 @@
 
         let targetDotIndex = 0;
         let animationFrameId;
-        let musicStarted = false; // Audio trigger flag
 
         function drawDotGame() {
             dotCtx.clearRect(0, 0, dotSize, dotSize);
@@ -501,11 +493,6 @@
         function handleDotClick(e) {
             if (targetDotIndex >= gamePoints.length) return;
             if (e.cancelable && e.type !== 'click') e.preventDefault();
-            
-            if (!musicStarted) {
-                document.getElementById('youtube-audio').contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
-                musicStarted = true;
-            }
             
             const pos = getDotPointerPos(e);
             const targetPoint = gamePoints[targetDotIndex];
